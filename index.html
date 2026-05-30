@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>苔藓缸养护日志</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #2e3b2e;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 30px;
+      font-size: 28px;
+      text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+    }
+
+    .section {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .section h2 {
+      color: #388e3c;
+      margin-bottom: 15px;
+      font-size: 20px;
+      border-bottom: 2px solid #a5d6a7;
+      padding-bottom: 8px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #4a5c4a;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 8px 12px;
+      border: 1px solid #a5d6a7;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #388e3c;
+      box-shadow: 0 0 0 2px rgba(56, 142, 60, 0.1);
+    }
+
+    .dimensions-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dimensions-group input {
+      width: 70px;
+    }
+
+    .dimensions-group span {
+      color: #666;
+    }
+
+    .moss-species-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .moss-species-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .moss-species-item input {
+      flex: 1;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: #4caf50;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #388e3c;
+    }
+
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #bdbdbd;
+    }
+
+    .btn-danger {
+      background: #ef5350;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #e53935;
+    }
+
+    .btn-small {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    .btn-add {
+      background: #81c784;
+      color: white;
+    }
+
+    .btn-add:hover {
+      background: #66bb6a;
+    }
+
+    .terrarium-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .terrarium-card {
+      background: #f1f8e9;
+      border: 1px solid #c5e1a5;
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .terrarium-card h3 {
+      color: #33691e;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .terrarium-card p {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .terrarium-card .moss-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 8px 0;
+    }
+
+    .moss-tag {
+      background: #a5d6a7;
+      color: #1b5e20;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .terrarium-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-bar .form-group {
+      min-width: 200px;
+    }
+
+    .log-list {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 15px;
+    }
+
+    .log-item {
+      background: #fafafa;
+      border-left: 4px solid #66bb6a;
+      padding: 12px 15px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+    }
+
+    .log-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .log-item-date {
+      font-weight: 600;
+      color: #2e7d32;
+    }
+
+    .log-item-type {
+      background: #c8e6c9;
+      color: #1b5e20;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .log-item-terrarium {
+      color: #666;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .log-item-note {
+      color: #444;
+      font-size: 14px;
+    }
+
+    .heatmap-container {
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .heatmap-wrapper {
+      min-width: 900px;
+    }
+
+    canvas {
+      display: block;
+      background: #fafafa;
+      border-radius: 4px;
+      width: 100%;
+      height: auto;
+    }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .legend-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 3px;
+    }
+
+    .export-section {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #888;
+      padding: 30px;
+      font-style: italic;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      color: #388e3c;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .operation-type-spray { border-left-color: #42a5f5; }
+    .operation-type-ventilate { border-left-color: #ffa726; }
+    .operation-type-trim { border-left-color: #66bb6a; }
+    .operation-type-fertilize { border-left-color: #ab47bc; }
+    .operation-type-light { border-left-color: #ffca28; }
+
+    @media (max-width: 768px) {
+      .terrarium-list {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .form-group {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌿 苔藓缸养护日志</h1>
+
+    <div class="section">
+      <h2>苔藓缸管理</h2>
+      <div class="terrarium-list" id="terrariumList"></div>
+      <button class="btn-primary" style="margin-top: 15px;" onclick="openTerrariumModal()">+ 添加苔藓缸</button>
+    </div>
+
+    <div class="section">
+      <h2>记录养护操作</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>选择苔藓缸</label>
+          <select id="logTerrariumSelect"></select>
+        </div>
+        <div class="form-group">
+          <label>日期</label>
+          <input type="date" id="logDate">
+        </div>
+        <div class="form-group">
+          <label>操作类型</label>
+          <select id="logType">
+            <option value="spray">喷水</option>
+            <option value="ventilate">通风</option>
+            <option value="trim">修剪</option>
+            <option value="fertilize">施肥</option>
+            <option value="light">补光</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="flex: 2; min-width: 250px;">
+          <label>备注</label>
+          <textarea id="logNote" rows="2" placeholder="记录养护细节..."></textarea>
+        </div>
+        <div class="form-group" style="justify-content: flex-end;">
+          <button class="btn-primary" onclick="addLog()" style="margin-top: 20px;">添加记录</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>养护日志</h2>
+      <div class="filter-bar">
+        <div class="form-group">
+          <label>按苔藓缸筛选</label>
+          <select id="filterTerrarium">
+            <option value="">全部苔藓缸</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>操作类型筛选</label>
+          <select id="filterType">
+            <option value="">全部类型</option>
+            <option value="spray">喷水</option>
+            <option value="ventilate">通风</option>
+            <option value="trim">修剪</option>
+            <option value="fertilize">施肥</option>
+            <option value="light">补光</option>
+          </select>
+        </div>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </div>
+
+    <div class="section">
+      <h2>近30天操作频率热力图</h2>
+      <div class="filter-bar" style="margin-bottom: 15px;">
+        <div class="form-group">
+          <label>选择苔藓缸查看热力图</label>
+          <select id="heatmapTerrarium">
+            <option value="">全部苔藓缸</option>
+          </select>
+        </div>
+      </div>
+      <div class="heatmap-container">
+        <div class="heatmap-wrapper">
+          <canvas id="heatmapCanvas" width="900" height="300"></canvas>
+        </div>
+      </div>
+      <div class="heatmap-legend">
+        <span>无操作</span>
+        <div class="legend-box" style="background: #f0f0f0;"></div>
+        <div class="legend-box" style="background: #c8e6c9;"></div>
+        <div class="legend-box" style="background: #81c784;"></div>
+        <div class="legend-box" style="background: #4caf50;"></div>
+        <div class="legend-box" style="background: #2e7d32;"></div>
+        <span>频繁操作</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>数据导出</h2>
+      <div class="export-section">
+        <div class="form-group" style="min-width: 250px;">
+          <label>选择要导出的苔藓缸</label>
+          <select id="exportTerrarium"></select>
+        </div>
+        <button class="btn-primary" onclick="exportTerrariumData()">导出为JSON文件</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="terrariumModal">
+    <div class="modal">
+      <h3 id="modalTitle">添加苔藓缸</h3>
+      <input type="hidden" id="editingTerrariumId">
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>缸名</label>
+          <input type="text" id="terrariumName" placeholder="例如：小森林">
+        </div>
+        <div class="form-group">
+          <label>缸型</label>
+          <select id="terrariumType">
+            <option value="closed">密闭</option>
+            <option value="open">开放</option>
+            <option value="semi">半开放</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>尺寸（长×宽×高 cm）</label>
+          <div class="dimensions-group">
+            <input type="number" id="terrariumLength" placeholder="长" min="0" step="0.1">
+            <span>×</span>
+            <input type="number" id="terrariumWidth" placeholder="宽" min="0" step="0.1">
+            <span>×</span>
+            <input type="number" id="terrariumHeight" placeholder="高" min="0" step="0.1">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="flex: 2;">
+          <label>苔藓品种</label>
+          <div class="moss-species-container" id="mossSpeciesContainer">
+            <div class="moss-species-item">
+              <input type="text" placeholder="苔藓品种名称" class="moss-species-input">
+              <button type="button" class="btn-danger btn-small" onclick="removeMossSpecies(this)">-</button>
+            </div>
+          </div>
+          <button type="button" class="btn-add btn-small" style="margin-top: 5px;" onclick="addMossSpecies()">+ 添加品种</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>湿度目标范围（%）</label>
+          <div class="dimensions-group">
+            <input type="number" id="humidityMin" placeholder="最低" min="0" max="100">
+            <span>-</span>
+            <input type="number" id="humidityMax" placeholder="最高" min="0" max="100">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeTerrariumModal()">取消</button>
+        <button class="btn-primary" onclick="saveTerrarium()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_TERRARIA = 'moss_terraria';
+    const STORAGE_KEY_LOGS = 'moss_logs';
+
+    const OPERATION_TYPES = {
+      spray: '喷水',
+      ventilate: '通风',
+      trim: '修剪',
+      fertilize: '施肥',
+      light: '补光'
+    };
+
+    const OPERATION_COLORS = {
+      spray: '#42a5f5',
+      ventilate: '#ffa726',
+      trim: '#66bb6a',
+      fertilize: '#ab47bc',
+      light: '#ffca28'
+    };
+
+    const TERRARIUM_TYPES = {
+      closed: '密闭',
+      open: '开放',
+      semi: '半开放'
+    };
+
+    function loadTerraria() {
+      const data = localStorage.getItem(STORAGE_KEY_TERRARIA);
+      return data ? JSON.parse(data) : [];
+    }
+
+    function saveTerraria(terraria) {
+      localStorage.setItem(STORAGE_KEY_TERRARIA, JSON.stringify(terraria));
+    }
+
+    function loadLogs() {
+      const data = localStorage.getItem(STORAGE_KEY_LOGS);
+      return data ? JSON.parse(data) : [];
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+    }
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    function getTodayDateString() {
+      const today = new Date();
+      return today.toISOString().split('T')[0];
+    }
+
+    function renderTerrariumList() {
+      const terraria = loadTerraria();
+      const container = document.getElementById('terrariumList');
+
+      if (terraria.length === 0) {
+        container.innerHTML = '<div class="empty-state">还没有添加苔藓缸，点击上方按钮添加你的第一个苔藓缸吧！</div>';
+        return;
+      }
+
+      container.innerHTML = terraria.map(t => `
+        <div class="terrarium-card">
+          <h3>${escapeHtml(t.name)}</h3>
+          <p><strong>缸型：</strong>${TERRARIUM_TYPES[t.type] || t.type}</p>
+          <p><strong>尺寸：</strong>${t.length} × ${t.width} × ${t.height} cm</p>
+          <p><strong>湿度目标：</strong>${t.humidityMin}% - ${t.humidityMax}%</p>
+          ${t.mossSpecies && t.mossSpecies.length > 0 ? `
+            <div class="moss-tags">
+              ${t.mossSpecies.map(species => `<span class="moss-tag">${escapeHtml(species)}</span>`).join('')}
+            </div>
+          ` : ''}
+          <div class="terrarium-actions">
+            <button class="btn-secondary btn-small" onclick="editTerrarium('${t.id}')">编辑</button>
+            <button class="btn-danger btn-small" onclick="deleteTerrarium('${t.id}')">删除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateTerrariumSelects() {
+      const terraria = loadTerraria();
+      const options = terraria.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+
+      document.getElementById('logTerrariumSelect').innerHTML = options;
+      document.getElementById('filterTerrarium').innerHTML = '<option value="">全部苔藓缸</option>' + options;
+      document.getElementById('heatmapTerrarium').innerHTML = '<option value="">全部苔藓缸</option>' + options;
+      document.getElementById('exportTerrarium').innerHTML = options;
+    }
+
+    function openTerrariumModal(terrariumId = null) {
+      const modal = document.getElementById('terrariumModal');
+      const title = document.getElementById('modalTitle');
+
+      if (terrariumId) {
+        const terraria = loadTerraria();
+        const t = terraria.find(t => t.id === terrariumId);
+        if (t) {
+          title.textContent = '编辑苔藓缸';
+          document.getElementById('editingTerrariumId').value = t.id;
+          document.getElementById('terrariumName').value = t.name;
+          document.getElementById('terrariumType').value = t.type;
+          document.getElementById('terrariumLength').value = t.length;
+          document.getElementById('terrariumWidth').value = t.width;
+          document.getElementById('terrariumHeight').value = t.height;
+          document.getElementById('humidityMin').value = t.humidityMin;
+          document.getElementById('humidityMax').value = t.humidityMax;
+
+          const container = document.getElementById('mossSpeciesContainer');
+          if (t.mossSpecies && t.mossSpecies.length > 0) {
+            container.innerHTML = t.mossSpecies.map(species => `
+              <div class="moss-species-item">
+                <input type="text" value="${escapeHtml(species)}" class="moss-species-input" placeholder="苔藓品种名称">
+                <button type="button" class="btn-danger btn-small" onclick="removeMossSpecies(this)">-</button>
+              </div>
+            `).join('');
+          } else {
+            container.innerHTML = `
+              <div class="moss-species-item">
+                <input type="text" placeholder="苔藓品种名称" class="moss-species-input">
+                <button type="button" class="btn-danger btn-small" onclick="removeMossSpecies(this)">-</button>
+              </div>
+            `;
+          }
+        }
+      } else {
+        title.textContent = '添加苔藓缸';
+        document.getElementById('editingTerrariumId').value = '';
+        document.getElementById('terrariumName').value = '';
+        document.getElementById('terrariumType').value = 'closed';
+        document.getElementById('terrariumLength').value = '';
+        document.getElementById('terrariumWidth').value = '';
+        document.getElementById('terrariumHeight').value = '';
+        document.getElementById('humidityMin').value = '';
+        document.getElementById('humidityMax').value = '';
+        document.getElementById('mossSpeciesContainer').innerHTML = `
+          <div class="moss-species-item">
+            <input type="text" placeholder="苔藓品种名称" class="moss-species-input">
+            <button type="button" class="btn-danger btn-small" onclick="removeMossSpecies(this)">-</button>
+          </div>
+        `;
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeTerrariumModal() {
+      document.getElementById('terrariumModal').classList.remove('active');
+    }
+
+    function addMossSpecies() {
+      const container = document.getElementById('mossSpeciesContainer');
+      const div = document.createElement('div');
+      div.className = 'moss-species-item';
+      div.innerHTML = `
+        <input type="text" placeholder="苔藓品种名称" class="moss-species-input">
+        <button type="button" class="btn-danger btn-small" onclick="removeMossSpecies(this)">-</button>
+      `;
+      container.appendChild(div);
+    }
+
+    function removeMossSpecies(btn) {
+      const container = document.getElementById('mossSpeciesContainer');
+      if (container.children.length > 1) {
+        btn.parentElement.remove();
+      } else {
+        btn.parentElement.querySelector('input').value = '';
+      }
+    }
+
+    function isValidTerrariumType(type) {
+      return Object.prototype.hasOwnProperty.call(TERRARIUM_TYPES, type);
+    }
+
+    function isValidOperationType(type) {
+      return Object.prototype.hasOwnProperty.call(OPERATION_TYPES, type);
+    }
+
+    function saveTerrarium() {
+      const id = document.getElementById('editingTerrariumId').value;
+      const name = document.getElementById('terrariumName').value.trim();
+      const type = document.getElementById('terrariumType').value;
+      const length = parseFloat(document.getElementById('terrariumLength').value);
+      const width = parseFloat(document.getElementById('terrariumWidth').value);
+      const height = parseFloat(document.getElementById('terrariumHeight').value);
+      const humidityMin = parseInt(document.getElementById('humidityMin').value);
+      const humidityMax = parseInt(document.getElementById('humidityMax').value);
+
+      const mossSpecies = Array.from(document.querySelectorAll('.moss-species-input'))
+        .map(input => input.value.trim())
+        .filter(v => v.length > 0);
+
+      if (!name) {
+        alert('请输入缸名');
+        return;
+      }
+      if (!isValidTerrariumType(type)) {
+        alert('请选择有效的缸型（密闭/开放/半开放）');
+        return;
+      }
+      if (isNaN(length) || isNaN(width) || isNaN(height)) {
+        alert('请输入有效的尺寸');
+        return;
+      }
+      if (isNaN(humidityMin) || isNaN(humidityMax) || humidityMin < 0 || humidityMax > 100 || humidityMin > humidityMax) {
+        alert('请输入有效的湿度范围（0-100，最低不大于最高）');
+        return;
+      }
+
+      const terraria = loadTerraria();
+      const terrariumData = {
+        id: id || generateId(),
+        name,
+        type,
+        length,
+        width,
+        height,
+        mossSpecies,
+        humidityMin,
+        humidityMax,
+        createdAt: id ? terraria.find(t => t.id === id)?.createdAt : getTodayDateString(),
+        updatedAt: getTodayDateString()
+      };
+
+      if (id) {
+        const index = terraria.findIndex(t => t.id === id);
+        if (index !== -1) {
+          terraria[index] = terrariumData;
+        }
+      } else {
+        terraria.push(terrariumData);
+      }
+
+      saveTerraria(terraria);
+      closeTerrariumModal();
+      renderTerrariumList();
+      updateTerrariumSelects();
+      renderLogList();
+      renderHeatmap();
+    }
+
+    function editTerrarium(id) {
+      openTerrariumModal(id);
+    }
+
+    function deleteTerrarium(id) {
+      if (!confirm('确定要删除这个苔藓缸吗？相关的养护日志也会被删除。')) {
+        return;
+      }
+
+      let terraria = loadTerraria();
+      terraria = terraria.filter(t => t.id !== id);
+      saveTerraria(terraria);
+
+      let logs = loadLogs();
+      logs = logs.filter(l => l.terrariumId !== id);
+      saveLogs(logs);
+
+      renderTerrariumList();
+      updateTerrariumSelects();
+      renderLogList();
+      renderHeatmap();
+    }
+
+    function addLog() {
+      const terrariumId = document.getElementById('logTerrariumSelect').value;
+      const date = document.getElementById('logDate').value;
+      const type = document.getElementById('logType').value;
+      const note = document.getElementById('logNote').value.trim();
+
+      if (!terrariumId) {
+        alert('请先添加并选择一个苔藓缸');
+        return;
+      }
+      if (!date) {
+        alert('请选择日期');
+        return;
+      }
+      if (!isValidOperationType(type)) {
+        alert('请选择有效的操作类型（喷水/通风/修剪/施肥/补光）');
+        return;
+      }
+
+      const logs = loadLogs();
+      logs.unshift({
+        id: generateId(),
+        terrariumId,
+        date,
+        type,
+        note,
+        createdAt: getTodayDateString()
+      });
+
+      saveLogs(logs);
+
+      document.getElementById('logNote').value = '';
+      renderLogList();
+      renderHeatmap();
+    }
+
+    function renderLogList() {
+      const logs = loadLogs();
+      const terraria = loadTerraria();
+      const filterTerrarium = document.getElementById('filterTerrarium').value;
+      const filterType = document.getElementById('filterType').value;
+
+      let filteredLogs = logs;
+
+      if (filterTerrarium) {
+        filteredLogs = filteredLogs.filter(l => l.terrariumId === filterTerrarium);
+      }
+      if (filterType) {
+        filteredLogs = filteredLogs.filter(l => l.type === filterType);
+      }
+
+      const container = document.getElementById('logList');
+
+      if (filteredLogs.length === 0) {
+        container.innerHTML = '<div class="empty-state">暂无养护记录</div>';
+        return;
+      }
+
+      container.innerHTML = filteredLogs.map(log => {
+        const terrarium = terraria.find(t => t.id === log.terrariumId);
+        const terrariumName = terrarium ? escapeHtml(terrarium.name) : '未知';
+        return `
+          <div class="log-item operation-type-${log.type}">
+            <div class="log-item-header">
+              <span class="log-item-date">${formatDate(log.date)}</span>
+              <span class="log-item-type">${OPERATION_TYPES[log.type] || log.type}</span>
+            </div>
+            <div class="log-item-terrarium">苔藓缸：${terrariumName}</div>
+            ${log.note ? `<div class="log-item-note">${escapeHtml(log.note)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resizeCanvas() {
+      const canvas = document.getElementById('heatmapCanvas');
+      const wrapper = document.querySelector('.heatmap-wrapper');
+      const dpr = window.devicePixelRatio || 1;
+      const displayWidth = Math.max(wrapper.clientWidth - 20, 900);
+      const displayHeight = 300;
+
+      canvas.style.width = displayWidth + 'px';
+      canvas.style.height = displayHeight + 'px';
+      canvas.width = displayWidth * dpr;
+      canvas.height = displayHeight * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+    }
+
+    function renderHeatmap() {
+      const canvas = document.getElementById('heatmapCanvas');
+      const ctx = canvas.getContext('2d');
+      const logs = loadLogs();
+      const terraria = loadTerraria();
+      const filterTerrarium = document.getElementById('heatmapTerrarium').value;
+
+      resizeCanvas();
+
+      const displayWidth = parseInt(canvas.style.width);
+      const displayHeight = parseInt(canvas.style.height);
+
+      const operationTypes = Object.keys(OPERATION_TYPES);
+      const typeLabels = Object.values(OPERATION_TYPES);
+
+      const days = 30;
+      const labelWidth = 60;
+      const topHeaderHeight = 50;
+      const leftLabelWidth = 50;
+      const cellWidth = (displayWidth - labelWidth - leftLabelWidth) / days;
+      const cellHeight = (displayHeight - topHeaderHeight) / operationTypes.length;
+
+      ctx.clearRect(0, 0, displayWidth, displayHeight);
+
+      const endDate = new Date();
+      endDate.setHours(0, 0, 0, 0);
+      const startDate = new Date(endDate);
+      startDate.setDate(startDate.getDate() - days + 1);
+
+      const dateLabels = [];
+      for (let i = 0; i < days; i++) {
+        const d = new Date(startDate);
+        d.setDate(d.getDate() + i);
+        dateLabels.push(d);
+      }
+
+      const heatmapData = {};
+      operationTypes.forEach(type => {
+        heatmapData[type] = {};
+        dateLabels.forEach(date => {
+          heatmapData[type][date.toISOString().split('T')[0]] = 0;
+        });
+      });
+
+      let filteredLogs = logs;
+      if (filterTerrarium) {
+        filteredLogs = logs.filter(l => l.terrariumId === filterTerrarium);
+      }
+
+      filteredLogs.forEach(log => {
+        const logDate = log.date;
+        if (heatmapData[log.type] && heatmapData[log.type][logDate] !== undefined) {
+          heatmapData[log.type][logDate]++;
+        }
+      });
+
+      let maxCount = 0;
+      operationTypes.forEach(type => {
+        dateLabels.forEach(date => {
+          const count = heatmapData[type][date.toISOString().split('T')[0]];
+          if (count > maxCount) maxCount = count;
+        });
+      });
+
+      ctx.font = '12px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#555';
+
+      dateLabels.forEach((date, i) => {
+        const x = labelWidth + leftLabelWidth + i * cellWidth + cellWidth / 2;
+        if (i % 3 === 0 || i === days - 1) {
+          ctx.save();
+          ctx.translate(x, topHeaderHeight - 5);
+          ctx.rotate(-Math.PI / 4);
+          ctx.fillText(`${date.getMonth() + 1}/${date.getDate()}`, 0, 0);
+          ctx.restore();
+        }
+      });
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#333';
+      typeLabels.forEach((label, i) => {
+        const y = topHeaderHeight + i * cellHeight + cellHeight / 2 + 4;
+        ctx.fillText(label, labelWidth + leftLabelWidth - 8, y);
+      });
+
+      ctx.strokeStyle = '#e0e0e0';
+      ctx.lineWidth = 1;
+
+      operationTypes.forEach((type, row) => {
+        dateLabels.forEach((date, col) => {
+          const x = labelWidth + leftLabelWidth + col * cellWidth;
+          const y = topHeaderHeight + row * cellHeight;
+          const count = heatmapData[type][date.toISOString().split('T')[0]];
+
+          let color;
+          if (count === 0) {
+            color = '#f5f5f5';
+          } else if (maxCount === 1) {
+            color = '#4caf50';
+          } else {
+            const ratio = count / maxCount;
+            if (ratio <= 0.25) {
+              color = '#c8e6c9';
+            } else if (ratio <= 0.5) {
+              color = '#81c784';
+            } else if (ratio <= 0.75) {
+              color = '#4caf50';
+            } else {
+              color = '#2e7d32';
+            }
+          }
+
+          ctx.fillStyle = color;
+          ctx.fillRect(x, y, cellWidth - 1, cellHeight - 1);
+
+          if (count > 0) {
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(count, x + cellWidth / 2, y + cellHeight / 2 + 4);
+          }
+        });
+      });
+
+      ctx.strokeStyle = '#ccc';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(labelWidth + leftLabelWidth, topHeaderHeight, days * cellWidth, operationTypes.length * cellHeight);
+    }
+
+    let heatmapResizeTimeout;
+    function handleHeatmapResize() {
+      clearTimeout(heatmapResizeTimeout);
+      heatmapResizeTimeout = setTimeout(renderHeatmap, 150);
+    }
+
+    function exportTerrariumData() {
+      const terrariumId = document.getElementById('exportTerrarium').value;
+      if (!terrariumId) {
+        alert('请选择要导出的苔藓缸');
+        return;
+      }
+
+      const terraria = loadTerraria();
+      const logs = loadLogs();
+
+      const terrarium = terraria.find(t => t.id === terrariumId);
+      if (!terrarium) {
+        alert('未找到该苔藓缸');
+        return;
+      }
+
+      const terrariumLogs = logs.filter(l => l.terrariumId === terrariumId);
+
+      const exportData = {
+        exportDate: new Date().toISOString(),
+        terrarium: terrarium,
+        logs: terrariumLogs.map(l => ({
+          ...l,
+          typeName: OPERATION_TYPES[l.type] || l.type
+        })),
+        statistics: {
+          totalOperations: terrariumLogs.length,
+          operationCountByType: terrariumLogs.reduce((acc, l) => {
+            acc[l.type] = (acc[l.type] || 0) + 1;
+            return acc;
+          }, {}),
+          dateRange: terrariumLogs.length > 0 ? {
+            start: terrariumLogs[terrariumLogs.length - 1].date,
+            end: terrariumLogs[0].date
+          } : null
+        }
+      };
+
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `苔藓缸_${terrarium.name}_养护记录_${getTodayDateString()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function init() {
+      document.getElementById('logDate').value = getTodayDateString();
+
+      renderTerrariumList();
+      updateTerrariumSelects();
+      renderLogList();
+      renderHeatmap();
+
+      document.getElementById('filterTerrarium').addEventListener('change', renderLogList);
+      document.getElementById('filterType').addEventListener('change', renderLogList);
+      document.getElementById('heatmapTerrarium').addEventListener('change', renderHeatmap);
+
+      document.getElementById('terrariumModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeTerrariumModal();
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeTerrariumModal();
+        }
+      });
+
+      window.addEventListener('resize', handleHeatmapResize);
+    }
+
+    init();
+  </script>
+</body>
+</html>
